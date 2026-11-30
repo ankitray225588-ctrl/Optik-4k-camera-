@@ -1,0 +1,6 @@
+{
+  "name": "Optik 4K Camera",
+  "description": "4K Ultra HD camera studio with real-time 4K clarity filter, 3840x2160 photo capture, manual pro controls, video recording, burst mode, and persistent gallery.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
