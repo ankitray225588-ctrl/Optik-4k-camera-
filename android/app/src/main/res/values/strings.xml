@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Optik 4K Camera</string>
+    <string name="title_activity_main">Optik 4K Camera</string>
+    <string name="package_name">com.optik.camera</string>
+    <string name="custom_url_scheme">com.optik.camera</string>
+</resources>
