@@ -700,7 +700,14 @@ export default function App() {
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={() => setSourceMode(sourceMode === 'camera' ? 'studio' : 'camera')}
+            onClick={() => {
+  if (sourceMode === 'camera') {
+    stopCameraStream();
+    setSourceMode('studio');
+  } else {
+    startCameraStream();
+  }
+}}
             className="min-h-[44px] px-3 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/10 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition-colors whitespace-nowrap"
             title="Switch between Live Camera and Studio Test Scene"
           >
