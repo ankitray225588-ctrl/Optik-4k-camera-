@@ -1,3 +1,4 @@
+
 package com.optik.camera;
 
 import com.getcapacitor.BridgeActivity;
