@@ -201,30 +201,28 @@ export default function App() {
         if (trackSettings?.deviceId) {
           setSelectedDeviceId(trackSettings.deviceId);
         }
+      
       } catch (err) {
-        const msg =
-          err instanceof Error
-            ? err.name === 'NotAllowedError'
-              ? 'Permission denied'
-              : err.name === 'NotFoundError'
-              ? 'No camera detected'
-              : 'Camera unavailable'
-            : 'Camera unavailable';
-        setCameraError(msg);
+        const error = err instanceof Error
+          ? err
+          : new Error(String(err));
+
+        console.error('Camera start failed:', error.name, error.message);
+
+        setCameraError(`${error.name}: ${error.message}`);
         setSourceMode('studio');
       }
     },
     [facingMode, stopCameraStream]
   );
+  
 
-  // Attempt initial camera startup softly on mount
+  // Stop camera when component unmounts
   useEffect(() => {
-    startCameraStream();
-    return () => {
-      stopCameraStream();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  return () => {
+    stopCameraStream();
+  };
+}, [stopCameraStream]);
 
   // Compute live RGB/Luminance Histogram periodically
   useEffect(() => {
